@@ -1,0 +1,56 @@
+/* ===== Адаптивы =====
+   Постер масштабируется целиком через --u (1u = 1/1280 ширины экрана),
+   здесь — увеличение мелкого текста и перестройка блоков на узких экранах. */
+
+/* планшет */
+@media (max-width: 1024px) {
+  :root {
+    --fs: 1.3;
+  }
+}
+
+/* большой телефон / планшет вертикально */
+@media (max-width: 768px) {
+  :root {
+    --fs: 1.9;
+  }
+
+  /* сетка: 6 колонок, блоки переносятся и заполняют дырки */
+  .mosaic {
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: calc((100vw - 7 * 6px) / 6);
+    grid-auto-flow: dense;
+    gap: 6px;
+    padding: 6px;
+  }
+  .mosaic > .tile {
+    grid-area: auto / auto / span 3 / span 3;
+  }
+  .mosaic > .t-sheet,
+  .mosaic > .t-mask {
+    grid-area: auto / auto / span 6 / span 6;
+  }
+  .mosaic > .t-forest,
+  .mosaic > .t-smoke,
+  .mosaic > .t-field,
+  .mosaic > .t-contour {
+    grid-area: auto / auto / span 3 / span 6;
+  }
+  .mosaic > .t-chair {
+    grid-area: auto / auto / span 6 / span 6;
+  }
+}
+
+/* телефон */
+@media (max-width: 480px) {
+  :root {
+    --fs: 2.7;
+  }
+}
+
+@media (max-width: 768px) {
+  .moons__caps {
+    top: calc(var(--u) * 158);
+    height: calc(var(--u) * 56);
+  }
+}
